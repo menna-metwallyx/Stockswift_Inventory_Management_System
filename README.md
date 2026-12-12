@@ -27,7 +27,7 @@
 
 ---
 
-## 📌 Overview
+##  Overview
 
 **StockSwift** is an Inventory Management System (IMS) designed for small and medium-sized enterprises. It tracks stock across warehouses, manages customer and supplier orders, forecasts demand at the SKU level, and suggests when and how much to reorder.
 
@@ -35,14 +35,14 @@ The project was built with **Al Madar Medical Company**, a Saudi supplier of cri
 
 **Graduation Project** · Business Analytics Department · Faculty of Computers and Data Science · Alexandria University · 2024–2025
 
-## ❗ Problem
+##  Problem
 
 - **Lumpy, tender-driven demand:** most volume comes from large government (NUPCO) tenders, not steady consumption.
 - **Stock that doesn't match demand:** ~300 products were held in stock with zero sales in four years, while 118 products had open customer orders with no stock and nothing incoming.
 - **A large backlog:** ~6.9M units of customer orders were still open, and incoming supply covered only ~57% of them.
 - **No single view** of sales, stock, supply and KPIs, so decisions were reactive.
 
-## 💡 Solution
+##  Solution
 
 | Module | What it does |
 |---|---|
@@ -54,7 +54,7 @@ The project was built with **Al Madar Medical Company**, a Saudi supplier of cri
 | **Power BI dashboards** | Four role-based dashboards refreshed daily through Firestore → Google Sheets → Power BI |
 | **AI chatbot** | Turns plain-language questions into Firestore queries, limited by the user's role |
 
-## 🏗️ Architecture
+##  Architecture
 
 <p align="center"><img src="assets/architecture.png" alt="Solution architecture" width="760"></p>
 
@@ -66,7 +66,7 @@ The project was built with **Al Madar Medical Company**, a Saudi supplier of cri
 | Reporting | Google Apps Script (daily 1:00 AM sync) → Google Sheets → Power BI |
 | Analysis | Python (pandas, matplotlib, seaborn) · Excel |
 
-## 🗂️ Repository Structure
+##  Repository Structure
 
 ```
 stockswift-inventory-management-system/
@@ -93,7 +93,7 @@ stockswift-inventory-management-system/
     └── README.md               # Data sources and folder layout (data itself not included)
 ```
 
-## 🧾 Data
+##  Data
 
 | Source | Rows | Content |
 |---|---|---|
@@ -115,9 +115,9 @@ stockswift-inventory-management-system/
 
 <p align="center"><img src="docs/diagrams/erd.png" alt="Data model ERD" width="720"></p>
 
-> 🔒 The raw and cleaned company data are **not** included in this repository. See [`data/README.md`](data/README.md).
+>  The raw and cleaned company data are **not** included in this repository. See [`data/README.md`](data/README.md).
 
-## 🔍 Key Insights
+##  Key Insights
 
 - Units sold jumped from ~7.3M (2021) to 93.0M (2023), then fell to 75.8M (2024). The trend follows tenders, not steady growth.
 - **December is always a peak** (16–50% of yearly volume) because of fiscal year-end buying.
@@ -127,7 +127,7 @@ stockswift-inventory-management-system/
 
 Full analysis: [`analysis/reports/`](analysis/reports).
 
-## 🧠 Feature Engineering
+##  Feature Engineering
 
 **51 features** in eight groups:
 - Product attributes
@@ -141,7 +141,7 @@ Full analysis: [`analysis/reports/`](analysis/reports).
 
 Details: [`docs/feature_dictionary.md`](docs/feature_dictionary.md).
 
-## 🎯 SKU Forecastability Filter
+##  SKU Forecastability Filter
 
 | Rule | Threshold |
 |---|---|
@@ -155,7 +155,7 @@ Details: [`docs/feature_dictionary.md`](docs/feature_dictionary.md).
 
 **312 of 2,003 SKUs (15.6%) passed.** The rest are managed with rule-based reorder alerts.
 
-## 🤖 Demand Forecasting
+##  Demand Forecasting
 
 - **Setup:** trained on data up to Dec 2023 and tested on 2024 (time-based split, no leakage).
 - **One multi-output model** predicts all 12 months at once, which avoids the error build-up of recursive forecasting.
@@ -176,7 +176,7 @@ Details: [`docs/feature_dictionary.md`](docs/feature_dictionary.md).
 
 <p align="center"><img src="assets/forecast_sku_100-199-075.png" alt="Actual vs forecast for SKU 100/199/075" width="720"></p>
 
-## 🔁 Replenishment Logic
+##  Replenishment Logic
 
 ```
 Average daily demand = Forecast for lead-time window / days
@@ -194,7 +194,7 @@ The documentation walks through five scenarios:
 - a demand spike
 - a slow-moving product
 
-## 📊 Power BI Dashboards
+##  Power BI Dashboards
 
 | Company Operations | Sales Performance |
 |---|---|
@@ -217,7 +217,7 @@ The documentation walks through five scenarios:
 | `StockSwift_Inventory_Dashboard.pbix` | Home, Inventory, Analysis |
 | `Data_Validation_Dashboard.pbix` | Data checks on cleaned sales and open orders |
 
-## 🖥️ Web App UI Design
+##  Web App UI Design
 
 | Login | Home |
 |---|---|
@@ -242,7 +242,7 @@ All 28 screens are in [`ui-design/screens/`](ui-design/screens).
 | Supply Chain & Logistics | Suppliers, products, pipeline (add/view), warehouse, forecasts |
 | Customer Service | Customers, sales, open POs (view only), forecasts |
 
-## ▶️ How to Open
+##  How to Open
 
 1. Clone the repo:
    ```bash
@@ -252,21 +252,3 @@ All 28 screens are in [`ui-design/screens/`](ui-design/screens).
 3. **Notebooks:** open them in Jupyter or VS Code. They need the data files, which are not in this repo.
 4. **Documentation:** start with [`docs/StockSwift_Project_Documentation.pdf`](docs/StockSwift_Project_Documentation.pdf).
 
-## 👥 Team
-
-| | | |
-|---|---|---|
-| Moaz Mohamed | Ziad Mohamed | Youssef Magdy |
-| Waleed Mohamed | Menna Metwally | Salma Mohamed |
-| Mohamed Adel | Kareem Amr | Ramy Ahmed |
-| Mohamed Fakhry | | |
-
-**Supervisor:** Prof. Dr. Magda Madbouly
-
-## 🙏 Acknowledgment
-
-Thanks to **Al Madar Medical Company** for the real-world data and feedback, and to the Faculty of Computers and Data Science, Alexandria University, for its support.
-
----
-
-<p align="center"><i>StockSwift · Powered by Warriors 🔥 · 2025</i></p>
